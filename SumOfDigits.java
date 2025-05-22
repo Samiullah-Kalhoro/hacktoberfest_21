@@ -10,7 +10,7 @@ public class SumOfDigits
         while(number > 0)
         {
 
-            digit = number % 10;
+            digit = number % 10; //to extract digits from behind the given number
 
             sum = sum + digit;
 
