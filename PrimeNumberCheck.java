@@ -24,12 +24,13 @@ public class PrimeNumberCheck {
         Scanner obj = new Scanner(System.in);
         n = obj.nextInt();
         long j;
-        for(j=2; j*j<n; j++)//faster execution time 
+        for(j=2; j*j<=n; j++)//faster execution time 
         {
         if(n%j==0)
             isPrime = false;
+            break;
     }
-        if(isPrime==true){
+        if(isPrime){
             System.out.println(n + " is a prime number.");}
         else {
             System.out.println(n + " is not a prime number."); }
