@@ -1,13 +1,17 @@
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.TimeZone;
 
-public class gui1 {
+public class Date_Time {
 
 	public static void main(String[] args) throws ParseException {
 		calendarExample();
@@ -38,7 +42,10 @@ public class gui1 {
 
 
 	private static void dateExample() throws ParseException {
-		Date date = new Date(1988, 2, 1);
+		//replacing deprecated Date constructor with Calendar
+		Calendar cal = Calendar.getInstance();
+		cal.set(1988, Calendar.FEBRUARY, 1);
+		Date date = cal.getTime();
 		Date date2 = new Date();
 		Date date3 = new Date(1895215322137621581L);
 	
@@ -56,13 +63,13 @@ public class gui1 {
 
 
 	public static void simpleDateFormatExample() throws ParseException {
-		Calendar calendar = new GregorianCalendar(1013, 1, 28, 13, 24, 56);
+		Calendar calendar = new GregorianCalendar(1013, Calendar.FEBRUARY, 28, 13, 24, 56);
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy MMM dd HH:mm:ss");
 		System.out.println(sdf.format(calendar.getTime()));
 		
 		sdf = new SimpleDateFormat("yyyy MMM dd HH:mm:ss", Locale.US);
 		System.out.println(sdf.format(calendar.getTime()));
-		
+		//different year pattern
 		sdf = new SimpleDateFormat("yy M dd HH:mm:ss", Locale.US);
 		System.out.println(sdf.format(calendar.getTime()));
 	}
@@ -131,5 +138,22 @@ public class gui1 {
 		date = calendar.getTime();
 		System.out.println("Date converted from Calendar: " + date);
 	}
+
+	//example of new date time api
+	public static void javaTimeExample() {
+		LocalDateTime localDateTime = LocalDateTime.of(2021, 1, 22, 10, 20, 56);
+		System.out.println("LocalDateTime: " + localDateTime);
+
+		ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, ZoneId.of("Asia/Kolkata"));
+		System.out.println("ZonedDateTime: " + zonedDateTime);
+
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss z");
+		System.out.println("Formatted ZonedDateTime: " + zonedDateTime.format(formatter));
+
+		Instant instant = zonedDateTime.toInstant();
+		System.out.println("Instant: " + instant);
+		System.out.println("Date from Instant: " + Date.from(instant));
+	}
+
 
 }
